@@ -77,6 +77,12 @@ wsClient.onMessage(async (request) => {
 // Connect to MCP server
 wsClient.connect();
 
+// Registering this listener makes Chrome start the service worker as soon as a profile opens,
+// so a profile launched with launch_profile connects right away instead of at the next alarm.
+chrome.runtime.onStartup.addListener(() => {
+  wsClient.ensureConnected();
+});
+
 // Let the server know when the user renames this profile in the popup
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local' || !changes.settings) return;
