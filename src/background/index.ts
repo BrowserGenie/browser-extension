@@ -77,6 +77,14 @@ wsClient.onMessage(async (request) => {
 // Connect to MCP server
 wsClient.connect();
 
+// Let the server know when the user renames this profile in the popup
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes.settings) return;
+  const before = changes.settings.oldValue?.profileName ?? '';
+  const after = changes.settings.newValue?.profileName ?? '';
+  if (before !== after) wsClient.sendProfileName(after);
+});
+
 // Route all alarms through the WebSocket client (reconnect + keepalive)
 chrome.alarms.onAlarm.addListener((alarm) => {
   wsClient.handleAlarm(alarm.name);

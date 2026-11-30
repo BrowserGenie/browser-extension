@@ -27,6 +27,7 @@ let settings: ExtensionSettings;
 async function init(): Promise<void> {
   settings = await getSettings();
   renderConnectionStatus();
+  renderProfileName();
   renderApiKey();
   renderBlocklist();
   renderFeatureToggles();
@@ -45,6 +46,11 @@ function renderConnectionStatus(): void {
       textEl.textContent = 'Disconnected';
     }
   });
+}
+
+function renderProfileName(): void {
+  const input = document.getElementById('profile-name-input') as HTMLInputElement;
+  input.value = settings.profileName;
 }
 
 function renderApiKey(): void {
@@ -85,6 +91,22 @@ function renderFeatureToggles(): void {
 }
 
 function bindEvents(): void {
+  // Profile name
+  const profileInput = document.getElementById('profile-name-input') as HTMLInputElement;
+  const saveProfileName = async () => {
+    const name = profileInput.value.trim();
+    if (name === settings.profileName) return;
+    settings = await saveSettings({ profileName: name });
+    renderProfileName();
+    const btn = document.getElementById('save-profile-name-btn')!;
+    btn.textContent = 'Saved';
+    setTimeout(() => { btn.textContent = 'Save'; }, 1500);
+  };
+  document.getElementById('save-profile-name-btn')!.addEventListener('click', saveProfileName);
+  profileInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') saveProfileName();
+  });
+
   // API Key toggle
   document.getElementById('api-key-toggle')!.addEventListener('change', async (e) => {
     const checked = (e.target as HTMLInputElement).checked;

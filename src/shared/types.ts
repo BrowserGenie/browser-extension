@@ -27,6 +27,8 @@ export interface ExtensionSettings {
   blocklist: string[];
   featureToggles: Record<string, boolean>;
   wsPort: number;
+  /** Shown to the MCP server so AI agents can tell Chrome profiles apart. */
+  profileName: string;
 }
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
@@ -55,4 +57,5 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
     dom_tree: true,
   },
   wsPort: 7890,
+  profileName: '',
 };
