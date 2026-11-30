@@ -208,7 +208,8 @@ export async function handleCommand(request: CommandRequest): Promise<void> {
     // 3. Resolve tab and check blocklist (for tab-specific commands)
     let tabId: number | undefined;
     const tabCommands = new Set(['list_tabs', 'new_tab']); // Commands that don't need a specific tab
-    const commandsThatSkipInternalCheck = new Set(['select_tab', 'close_tab', 'assert_tabs_match', 'test_storage_sync']);
+    // navigate_to_url only calls chrome.tabs.update, which works on internal pages like chrome://newtab
+    const commandsThatSkipInternalCheck = new Set(['select_tab', 'close_tab', 'assert_tabs_match', 'test_storage_sync', 'navigate_to_url']);
     if (!tabCommands.has(command)) {
       tabId = await resolveTabId(request.tabId);
       const tab = await chrome.tabs.get(tabId);
