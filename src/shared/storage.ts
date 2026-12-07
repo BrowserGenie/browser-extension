@@ -13,6 +13,26 @@ export async function saveSettings(settings: Partial<ExtensionSettings>): Promis
   return updated;
 }
 
+export interface ProfileIdentity {
+  profileId: string;
+  profileName: string;
+}
+
+/**
+ * Identifies this Chrome profile to the MCP server. The ID is generated once and kept in
+ * storage.local, which every Chrome profile has its own copy of.
+ */
+export async function getProfileIdentity(): Promise<ProfileIdentity> {
+  const data = await chrome.storage.local.get('profileId');
+  let profileId = data.profileId as string | undefined;
+  if (!profileId) {
+    profileId = crypto.randomUUID();
+    await chrome.storage.local.set({ profileId });
+  }
+  const settings = await getSettings();
+  return { profileId, profileName: settings.profileName };
+}
+
 export async function getApiKey(): Promise<string | null> {
   const settings = await getSettings();
   return settings.apiKeyEnabled ? settings.apiKey : null;

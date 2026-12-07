@@ -68,6 +68,14 @@ Click the extension icon in Chrome. The popup should show a green **Connected** 
 
 The popup gives you runtime control over the extension's behaviour.
 
+### Profile Name
+
+If you use BrowserGenie in more than one Chrome profile, give each profile a name (e.g. `Personal`, `Work`) and click **Save**. The MCP server shows it in `list_profiles`, and agents can pass it to `select_profile` or to any tool's `profile` parameter. All profiles can be connected at the same time.
+
+Use the same name the profile has in Chrome's profile menu. The MCP server's `launch_profile` tool opens closed profiles by their Chrome name, so with matching names an agent can reopen a profile by the name it already knows.
+
+The extension also generates a stable profile ID on first run and keeps it in `chrome.storage.local`, which Chrome keeps separately for each profile. Renaming a profile takes effect immediately, with no reconnect.
+
 ### API Key
 
 Optionally secure the extension so only authenticated MCP tool calls are accepted.
